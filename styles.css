@@ -252,7 +252,7 @@ a.contact__line:hover { color: #F2C5CA; }
 }
 
 /* ============ Responsive ============ */
-@media (max-width: 960px) {
+@media screen and (max-width: 960px) {
   .cover { grid-template-columns: 1fr; gap: var(--s8); padding-top: var(--s6); }
   .cover__name { font-size: clamp(2.3rem, 8.6vw, 5.4rem); }
   .cover__name span { white-space: normal; text-wrap: balance; }
@@ -261,7 +261,7 @@ a.contact__line:hover { color: #F2C5CA; }
   .section > :not(.section__title) { grid-column: 1; }
   .section__title { grid-row: auto; position: static; margin-bottom: var(--s5); }
 }
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .tabs { padding: var(--s3) var(--s4); align-items: center; flex-wrap: wrap; background: var(--paper); }
   .tabs__mark { margin: 0; }
   .tabs__toggle {
@@ -290,21 +290,106 @@ a.contact__line:hover { color: #F2C5CA; }
   .tabs__nav a, .btn { transition: none; }
 }
 
-/* ============ Impresión (CV en PDF) ============ */
+/* ============ Impresión: CV en A4 ============ */
 @media print {
-  @page { margin: 14mm; }
-  body { background: #fff; font-size: 10.5pt; }
-  .tabs, .skip, .cover__actions, .btn, .foot, .letter { display: none !important; }
-  .cover { padding: 0 0 8mm; gap: 10mm; grid-template-columns: 1.2fr .8fr; }
-  .cover__name { font-size: 34pt; }
-  .stamp { animation: none; }
-  .dossier::before { display: none; }
-  .dossier__sheet { box-shadow: none; border: 1px solid var(--rule); }
-  .section { padding: 6mm 0; grid-template-columns: 34mm 1fr; break-inside: auto; }
-  .section__title { position: static; font-size: 18pt; }
-  .folio { break-inside: avoid; padding: 3mm 0; }
-  .contact { background: none; color: var(--ink); padding: 6mm 0; margin: 0; }
-  .contact__line { border-color: var(--rule); font-size: 11pt; }
-  .contact__line span { color: var(--ink-soft); }
-  .edu__item--main { background: var(--folder) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 12mm 14mm 12mm; }
+  html { scroll-padding-top: 0; }
+  body { background: #fff; color: var(--ink); font-size: 9.5pt; line-height: 1.42; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tabs, .skip, .cover__actions, .btn, .foot, .clip, .dossier__tab, .dossier::before { display: none !important; }
+
+  /* Encabezado: nombre a la izquierda, ficha compacta a la derecha */
+  .cover {
+    max-width: none; padding: 0 0 5mm; margin: 0;
+    grid-template-columns: 1fr 90mm; gap: 7mm; align-items: start;
+    border-bottom: 2px solid var(--ink);
+  }
+  .cover__kicker { font-size: 9.5pt; margin-bottom: 2mm; }
+  .cover__name { font-size: 27pt; line-height: .98; margin-bottom: 4mm; }
+  .cover__name span { white-space: nowrap; }
+  .cover__name span + span { padding-left: 0; }
+  .cover__lede { font-size: 10.5pt; line-height: 1.45; margin: 0; max-width: none; }
+  .dossier { width: 100%; justify-self: stretch; }
+  .dossier__sheet {
+    display: grid; grid-template-columns: 27mm 1fr; gap: 4mm; align-items: center;
+    padding: 0; background: none; box-shadow: none; border-radius: 0;
+  }
+  .dossier__photo { width: 100%; margin: 0; transform: none; }
+  .dossier__photo img { border: 0; box-shadow: none; border-radius: 2mm; }
+  .dossier__data { font-size: 8.3pt; }
+  .dossier__data div { grid-template-columns: 17mm 1fr; gap: 2mm; padding: .9mm 0; }
+  .dossier__data dd { overflow-wrap: normal; white-space: nowrap; }
+  .dossier__data div:nth-child(3) dd { white-space: normal; }
+  .stamp {
+    animation: none; width: 16mm; left: 12.5mm; right: auto; top: 24mm; bottom: auto;
+    opacity: .85; transform: rotate(-12deg);
+  }
+
+  /* Secciones a dos columnas: título | contenido */
+  .section {
+    max-width: none; margin: 0; padding: 4.5mm 0;
+    grid-template-columns: 30mm 1fr; gap: 0 6mm;
+    border-top: 1px solid var(--rule);
+  }
+  .section > :not(.section__title) { grid-column: 2; }
+  .section > :not(.section__title) + :not(.section__title) { margin-top: 3mm; }
+  .section__title { position: static; grid-row: 1 / span 10; font-size: 15pt; }
+  .sub { font-size: 9.5pt; margin: 0 0 1.5mm; }
+
+  .perfil__body { max-width: none; }
+  .perfil__lead { font-size: 10.5pt; line-height: 1.45; }
+  .perfil__body p + p { margin-top: 2mm; }
+  .facts { margin-top: 3mm; gap: 4mm; }
+  .facts li { border-top-width: 1.5px; padding-top: 1.5mm; display: flex; align-items: baseline; gap: 2mm; }
+  .facts strong { font-size: 16pt; margin: 0; }
+  .facts span { font-size: 8.5pt; }
+
+  /* Experiencia compacta */
+  .folio { grid-template-columns: 29mm 1fr auto; gap: .5mm 4mm; padding: 1.8mm 0; break-inside: avoid; }
+  .folio:first-child { padding-top: 0; }
+  .folio__when { font-size: 8pt; padding-top: .7mm; white-space: nowrap; }
+  .folio__body h3 { font-size: 11pt; margin: 0; }
+  .folio__role { font-size: 9pt; margin: 0; }
+  .folio__body p:not(.folio__role) { font-size: 8.5pt; max-width: none; margin-top: .4mm; }
+  .folio__tag { font-size: 7.5pt; padding: .3mm 2mm; margin-top: .4mm; }
+
+  /* Cita breve */
+  .letter { background: none; color: var(--ink); padding: 3mm 0 3mm 36mm; text-align: left; break-inside: avoid; border-top: 1px solid var(--rule); }
+  .letter blockquote { margin: 0 0 1mm; max-width: none; }
+  .letter blockquote p { font-size: 12.5pt; line-height: 1.25; }
+  .letter__by { color: var(--ink-soft); font-size: 8pt; }
+  .letter__sign { display: inline; font-size: 8.5pt; color: var(--ink); margin-right: 1.5mm; }
+  .letter__sign::after { content: ","; }
+
+  /* Formación */
+  .edu { grid-template-columns: repeat(3, 1fr); gap: 3mm; break-inside: avoid; }
+  .edu__item, .edu__item--main { grid-column: auto; padding: 2.5mm 3mm; border-radius: 1.5mm; background: none; color: var(--ink); border: 1px solid var(--rule); }
+  .edu__item--main { border: 1.5px solid var(--folder); }
+  .edu__item h3, .edu__item--main h3 { font-size: 10.5pt; margin-bottom: 1mm; }
+  .edu__item p { font-size: 8.5pt; }
+  .edu__years, .edu__item--main .edu__years { font-size: 8pt; color: var(--folder); margin-bottom: .5mm; }
+  .edu__note, .edu__item--main .edu__note { font-size: 8pt; margin-top: 1mm; color: var(--ink-soft); }
+  .seminars { break-inside: avoid; }
+  .seminars li { grid-template-columns: 18mm 1fr; gap: 3mm; padding: .8mm 0; font-size: 8.5pt; }
+  .seminars time { font-size: 8pt; }
+
+  /* Habilidades */
+  .skills { grid-template-columns: 1fr 1.3fr; gap: 6mm; break-inside: avoid; }
+  .chips { gap: 1.5mm; }
+  .chips li { font-size: 8.5pt; padding: .8mm 2.2mm; background: none; border-radius: 1mm; }
+  .ticks { columns: 2; column-gap: 5mm; }
+  .ticks li { font-size: 8.5pt; padding: .4mm 0 .4mm 4.5mm; break-inside: avoid; }
+  .ticks li::before { width: 2.2mm; height: 1.1mm; top: 1.6mm; border-width: 1.5px; }
+  .ref { font-size: 8pt; padding-top: 2mm; }
+
+  /* Contacto en una línea */
+  .contact {
+    max-width: none; margin: 0; padding: 3.5mm 0 0; border-radius: 0;
+    background: none; color: var(--ink); border-top: 2px solid var(--ink); break-inside: avoid;
+  }
+  .contact__title { display: none; }
+  .contact__grid { grid-template-columns: 1.2fr .8fr 1.4fr; gap: 0 6mm; margin: 0; }
+  .contact__grid a[href^="https://wa.me"] { display: none; }
+  .contact__line { border: 0; padding: 0; font-size: 9pt; color: var(--ink); text-decoration: none; }
+  .contact__line span { font-size: 7.5pt; color: var(--ink-soft); margin: 0; }
 }
