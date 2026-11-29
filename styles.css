@@ -254,6 +254,8 @@ a.contact__line:hover { color: #F2C5CA; }
 /* ============ Responsive ============ */
 @media (max-width: 960px) {
   .cover { grid-template-columns: 1fr; gap: var(--s8); padding-top: var(--s6); }
+  .cover__name { font-size: clamp(2.3rem, 8.6vw, 5.4rem); }
+  .cover__name span { white-space: normal; text-wrap: balance; }
   .stamp { right: -1rem; width: 8rem; }
   .section { grid-template-columns: 1fr; }
   .section > :not(.section__title) { grid-column: 1; }
